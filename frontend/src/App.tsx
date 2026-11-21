@@ -10,6 +10,7 @@ import {
   setupFetchInterceptor,
   useTheme,
 } from '@code/common';
+import './index.css';
 import { apiRequest } from './api/client';
 import {
   MODULE_BASE_PATH,
@@ -23,7 +24,6 @@ import AdminSettingsPage from './pages/AdminSettingsPage';
 import DashboardPage from './pages/DashboardPage';
 import ItemListPage from './pages/ItemListPage';
 import type { CurrentUserProfile } from './types';
-import './index.css';
 
 // 安装全局 fetch 拦截器：在微前端嵌入模式下自动将 /api/* 重写为 /<MODULE_KEY>/api/* 并注入 Bearer Token
 setupFetchInterceptor({ appPrefix: MODULE_BASE_PATH });

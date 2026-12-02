@@ -3,10 +3,8 @@ FRONTEND_DIR    := frontend
 DIST_DIR        := $(FRONTEND_DIR)/dist
 NODE_MODULES    := $(FRONTEND_DIR)/node_modules
 
-VERSION         ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
-COMMIT          ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
-BUILDTIME       ?= $(shell date -u '+%Y-%m-%d %H:%M:%S')
-LDFLAGS         := -X 'main.Version=$(VERSION)' -X 'main.CommitID=$(COMMIT)' -X 'main.BuildTime=$(BUILDTIME)'
+include ../code-common/build-utils/version.mk
+LDFLAGS         := $(VERSION_LDFLAGS)
 
 COMMON_DIR      := ../code-common/frontend/src
 COMMON_SRCS     := $(shell find $(COMMON_DIR) -type f 2>/dev/null)
@@ -67,3 +65,4 @@ run: build
 # 执行前端静态代码检查与类型校验
 lint: $(NODE_MODULES)
 	cd $(FRONTEND_DIR) && npm run lint
+	node ../code-common/scripts/check-overlay-guard.mjs $(FRONTEND_DIR)/src

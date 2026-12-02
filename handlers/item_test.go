@@ -83,12 +83,25 @@ func TestModelTablePrefixAndValidators(t *testing.T) {
 func TestHealthAndAuthRBAC(t *testing.T) {
 	router := setupTestRouter(false)
 
-	// 1. 免密健康探针应返回 200
+	// 1. 免密健康探针应返回 200 且包含完整版本指纹
 	reqHealth := httptest.NewRequest(http.MethodGet, "/api/health", nil)
 	recHealth := httptest.NewRecorder()
 	router.ServeHTTP(recHealth, reqHealth)
 	if recHealth.Code != http.StatusOK {
 		t.Fatalf("期望 /api/health 返回 200，实际返回 %d", recHealth.Code)
+	}
+	var healthResp map[string]any
+	if err := json.Unmarshal(recHealth.Body.Bytes(), &healthResp); err != nil {
+		t.Fatalf("解析 /api/health 响应失败: %v", err)
+	}
+	if healthResp["service"] != config.ServiceName {
+		t.Fatalf("期望 /api/health service 为 %q，实际得到 %v", config.ServiceName, healthResp["service"])
+	}
+	for _, field := range []string{"version", "commit_id", "build_time", "full_version"} {
+		val, ok := healthResp[field].(string)
+		if !ok || val == "" {
+			t.Fatalf("期望 /api/health 字段 %q 非空，实际响应: %+v", field, healthResp)
+		}
 	}
 
 	// 2. 未携带 Token 访问受保护路由应返回 401

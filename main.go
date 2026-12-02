@@ -5,10 +5,12 @@ import (
 	"embed"
 	"flag"
 	"log"
+	"os"
 
 	commonAudit "code-common/backend/audit"
 	commonAuth "code-common/backend/auth"
 	commonServer "code-common/backend/server"
+	commonVersion "code-common/backend/version"
 	"code-template/config"
 	"code-template/handlers"
 	"code-template/models"
@@ -18,12 +20,6 @@ import (
 
 //go:embed all:frontend/dist
 var frontendFS embed.FS
-
-var (
-	Version   = "dev"
-	CommitID  = "unknown"
-	BuildTime = "unknown"
-)
 
 // securityHeadersMiddleware 为响应统一补充浏览器安全防御头
 func securityHeadersMiddleware() gin.HandlerFunc {
@@ -83,11 +79,16 @@ func RegisterAPIRoutes(r *gin.Engine) {
 
 func main() {
 	configPath := flag.String("config", "config.yaml", "配置文件路径")
+	showVersion := flag.Bool("version", false, "显示版本信息并退出")
 	flag.Parse()
 
-	handlers.AppVersion = Version
-	log.Printf("[%s] 启动微前端业务子服务 (Version=%s, Commit=%s, BuildTime=%s)",
-		config.ServiceName, Version, CommitID, BuildTime)
+	if *showVersion {
+		commonVersion.PrintCLI(config.ServiceName)
+		os.Exit(0)
+	}
+
+	handlers.AppVersion = commonVersion.Short()
+	commonVersion.LogStartup(config.ServiceName, "启动微前端业务子服务")
 
 	// 1. 加载配置
 	if err := config.LoadConfig(*configPath); err != nil {

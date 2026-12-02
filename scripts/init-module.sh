@@ -138,7 +138,7 @@ fi
 
 # 2. 检查平台保留路由与核心模块命名冲突
 RESERVED_KEYS=(
-  "template" "bench" "common" "shield" "pipeline" "pdm" "gate" "proto" "notifier"
+  "template" "bench" "common" "shield" "pipeline" "pdm" "contract" "archdoc" "markdocx" "gate" "proto" "notifier"
   "api" "v1" "admin" "docs" "feedback" "oauth2" "uploads" "login" "assets" "static" "public" "modelgate"
 )
 for reserved in "${RESERVED_KEYS[@]}"; do
@@ -413,8 +413,8 @@ code-{key}/
 ```bash
 make test                                                                                      # 后端 fmt + vet + 单元测试
 TEST_DB_DSN="host=127.0.0.1 port=5432 user=postgres password=PWD dbname=postgres sslmode=disable" make test  # 物理隔离库全量单测
-make lint                                                                                      # 前端 tsc + eslint 检查
-make build && make clean                                                                       # 单二进制打包验证并清理产物
+make lint                                                                                      # 前端 tsc + eslint + OverlayGuard 检查
+make build && ./code-{key}-server -version && make clean                                       # 单二进制打包、版本指纹校验并清理产物
 ```
 """)
 
@@ -806,8 +806,9 @@ write_doc("docs/03-api/01-http-api-contract.md", f"""
 | 方法 | 路由路径 | 鉴权级别 | 功能描述 | 审计动作 (`AuditAction`) |
 | :---: | :--- | :---: | :--- | :--- |
 | `GET` | `/api/health` | 免密 (Public) | 服务存活与版本健康检查探针 | - |
+| `GET` | `/api/version` | 免密 (Public) | 服务精确版本指纹探针（`commonServer.Run` 自动兜底提供） | - |
 | `GET` | `/api/auth/config` | 免密 (Public) | 获取独立调试模式下的登录方式配置 | - |
-| `POST` | `/api/auth/login` | 免密 (Public) | 独立调试模式本地账密登录 | `LOGIN` |
+| `POST` | `/api/login` | 免密 (Public) | 独立调试模式本地账密登录 | `LOGIN` |
 | `GET` | `/api/me` | 登录用户 (JWT) | 获取当前登录用户信息及 `is_module_admin` 权限标识 | - |
 | `GET` | `/api/items/stats` | 登录用户 (JWT) | 获取看板各状态条目统计汇总 | - |
 | `GET` | `/api/items` | 登录用户 (JWT) | 分页查询业务条目（支持 `page`, `page_size`, `search`, `status`, `category`） | - |
@@ -1014,7 +1015,7 @@ gateways:
 - [ ] `config/config.go` 与所有新增 GORM 模型的 `TableName()` 均以 `{table_prefix}` 开头；
 - [ ] 所有写操作接口均已接入 `commonAudit` 操作审计，管理员接口均已挂载 `RequireAdmin("{admin_role}")`；
 - [ ] 前端所有新增页面在亮色（Light）与暗色（Dark）主题下均无视觉黑块或文字融底，无硬编码色值，无 `any` 类型；
-- [ ] `make test && make lint && make build` 全量零错误通过。
+- [ ] `make test && make lint && make build` 全量零错误通过，且 `./code-{key}-server -version` 与 `GET /api/version` 返回完整版本指纹。
 """)
 PYEOF
 

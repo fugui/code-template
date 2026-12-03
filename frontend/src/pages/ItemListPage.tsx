@@ -7,6 +7,7 @@ import {
   MemberSearchSelect,
   Pagination,
   StatusTag,
+  UserBadge,
   useConfirm,
   useDebounce,
   usePagination,
@@ -249,8 +250,8 @@ export const ItemListPage: React.FC = () => {
   const hasActiveFilters = Boolean(urlSearch || urlStatus || urlCategory);
 
   return (
-    <div className="code-tpl-workspace">
-      <div className="code-tpl-page-header">
+    <div className="code-page code-tpl-workspace">
+      <div className="code-page-header code-tpl-page-header">
         <div>
           <h1 className="code-tpl-page-title">示例条目管理</h1>
           <p className="code-tpl-page-subtitle">
@@ -266,7 +267,7 @@ export const ItemListPage: React.FC = () => {
       </div>
 
       {/* 搜索与筛选工具栏 */}
-      <div className="code-card code-tpl-toolbar">
+      <div className="code-card code-page-toolbar code-tpl-toolbar">
         <div className="code-tpl-filter-group">
           <input
             type="text"
@@ -313,8 +314,8 @@ export const ItemListPage: React.FC = () => {
       </div>
 
       {/* 数据表格与底部分页栏 */}
-      <div className="code-card code-tpl-table-card">
-        <div className="code-tpl-table-scroll">
+      <div className="code-card code-page-main-card">
+        <div className="code-table-wrap code-table-wrap--borderless">
           <table className="code-table">
             <thead>
               <tr>
@@ -388,7 +389,19 @@ export const ItemListPage: React.FC = () => {
                       <td>
                         <span className={priorityMeta.className}>{priorityMeta.label}</span>
                       </td>
-                      <td>{row.owner?.name || row.owner?.username || '-'}</td>
+                      <td>
+                        {row.owner ? (
+                          <UserBadge
+                            size="sm"
+                            name={row.owner.name}
+                            username={row.owner.username}
+                            employeeId={row.owner.employee_id}
+                            fallbackId={row.owner.id}
+                          />
+                        ) : (
+                          '-'
+                        )}
+                      </td>
                       <td className="text-secondary">{formatDateTime(row.updated_at)}</td>
                       <td>
                         <div className="code-tpl-row-actions">
@@ -423,7 +436,7 @@ export const ItemListPage: React.FC = () => {
         </div>
 
         {total > 0 && (
-          <div className="code-tpl-pagination-bar">
+          <div className="code-page-pagination code-page-pagination--framed">
             <Pagination totalItems={total} defaultPageSize={25} pageSizeOptions={[15, 25, 50, 100]} />
           </div>
         )}
@@ -438,7 +451,7 @@ export const ItemListPage: React.FC = () => {
         width="md"
         destroyOnClose
         footer={
-          <div className="code-tpl-drawer-footer">
+          <div className="code-drawer-footer-actions">
             <button
               type="button"
               className="btn btn-secondary"
@@ -458,32 +471,32 @@ export const ItemListPage: React.FC = () => {
           </div>
         }
       >
-        <form id="code-tpl-item-form" className="code-tpl-form" onSubmit={(e) => void handleSaveItem(e)}>
-          <div className="code-tpl-form-row">
-            <div className="code-tpl-field">
-              <label className="code-tpl-label" htmlFor="tpl-field-code">
-                唯一编码 <span className="code-tpl-required">*</span>
+        <form id="code-tpl-item-form" className="code-form" onSubmit={(e) => void handleSaveItem(e)}>
+          <div className="code-form-row">
+            <div className="code-field">
+              <label className="code-field-label" htmlFor="tpl-field-code">
+                唯一编码 <span className="code-field-required">*</span>
               </label>
               <input
                 id="tpl-field-code"
                 type="text"
-                className="code-input"
+                className="code-input code-form-control"
                 value={formCode}
                 onChange={(e) => setFormCode(e.target.value)}
                 placeholder="例如 TPL-1001"
                 maxLength={64}
                 required
               />
-              <span className="code-tpl-hint">仅支持字母、数字、下划线或连字符，保存时自动转为大写。</span>
+              <span className="code-field-hint">仅支持字母、数字、下划线或连字符，保存时自动转为大写。</span>
             </div>
 
-            <div className="code-tpl-field">
-              <label className="code-tpl-label" htmlFor="tpl-field-category">
+            <div className="code-field">
+              <label className="code-field-label" htmlFor="tpl-field-category">
                 业务分类
               </label>
               <select
                 id="tpl-field-category"
-                className="code-select"
+                className="code-select code-form-control"
                 value={formCategory}
                 onChange={(e) => setFormCategory(e.target.value)}
               >
@@ -496,14 +509,14 @@ export const ItemListPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="code-tpl-field">
-            <label className="code-tpl-label" htmlFor="tpl-field-name">
-              条目名称 <span className="code-tpl-required">*</span>
+          <div className="code-field">
+            <label className="code-field-label" htmlFor="tpl-field-name">
+              条目名称 <span className="code-field-required">*</span>
             </label>
             <input
               id="tpl-field-name"
               type="text"
-              className="code-input"
+              className="code-input code-form-control"
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               placeholder="请输入清晰的业务条目名称（2-128 字符）"
@@ -512,14 +525,14 @@ export const ItemListPage: React.FC = () => {
             />
           </div>
 
-          <div className="code-tpl-form-row">
-            <div className="code-tpl-field">
-              <label className="code-tpl-label" htmlFor="tpl-field-status">
+          <div className="code-form-row">
+            <div className="code-field">
+              <label className="code-field-label" htmlFor="tpl-field-status">
                 当前状态
               </label>
               <select
                 id="tpl-field-status"
-                className="code-select"
+                className="code-select code-form-control"
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as ItemStatus)}
               >
@@ -529,13 +542,13 @@ export const ItemListPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="code-tpl-field">
-              <label className="code-tpl-label" htmlFor="tpl-field-priority">
+            <div className="code-field">
+              <label className="code-field-label" htmlFor="tpl-field-priority">
                 优先级
               </label>
               <select
                 id="tpl-field-priority"
-                className="code-select"
+                className="code-select code-form-control"
                 value={formPriority}
                 onChange={(e) => setFormPriority(e.target.value as ItemPriority)}
               >
@@ -546,22 +559,23 @@ export const ItemListPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="code-tpl-field">
-            <label className="code-tpl-label">负责人指派</label>
+          <div className="code-field">
+            <label className="code-field-label">负责人指派</label>
             <MemberSearchSelect
+              size="lg"
               value={formOwnerId}
               onChange={(uid) => setFormOwnerId(uid)}
             />
-            <span className="code-tpl-hint">复用 @code/common 的成员检索选择器，自动关联平台共享用户库。</span>
+            <span className="code-field-hint">复用 @code/common 的成员检索选择器，自动关联平台共享用户库。</span>
           </div>
 
-          <div className="code-tpl-field">
-            <label className="code-tpl-label" htmlFor="tpl-field-desc">
+          <div className="code-field">
+            <label className="code-field-label" htmlFor="tpl-field-desc">
               详细说明
             </label>
             <textarea
               id="tpl-field-desc"
-              className="code-textarea"
+              className="code-textarea code-form-control"
               rows={4}
               maxLength={2000}
               value={formDesc}

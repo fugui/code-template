@@ -39,18 +39,20 @@ export interface AppProps {
 const EmbeddedRoutes: React.FC = () => {
   const defaultTarget = `${MODULE_BASE_PATH}/dashboard`;
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to={defaultTarget} replace />} />
-      <Route path={MODULE_BASE_PATH} element={<Navigate to={defaultTarget} replace />} />
-      <Route path={`${MODULE_BASE_PATH}/`} element={<Navigate to={defaultTarget} replace />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
-      <Route path={`${MODULE_BASE_PATH}/dashboard`} element={<DashboardPage />} />
-      <Route path="/items" element={<ItemListPage />} />
-      <Route path={`${MODULE_BASE_PATH}/items`} element={<ItemListPage />} />
-      <Route path="/admin/settings" element={<AdminSettingsPage />} />
-      <Route path={`${MODULE_BASE_PATH}/admin/settings`} element={<AdminSettingsPage />} />
-      <Route path="*" element={<Navigate to={defaultTarget} replace />} />
-    </Routes>
+    <div className="code-tpl-embedded-root">
+      <Routes>
+        <Route path="/" element={<Navigate to={defaultTarget} replace />} />
+        <Route path={MODULE_BASE_PATH} element={<Navigate to={defaultTarget} replace />} />
+        <Route path={`${MODULE_BASE_PATH}/`} element={<Navigate to={defaultTarget} replace />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path={`${MODULE_BASE_PATH}/dashboard`} element={<DashboardPage />} />
+        <Route path="/items" element={<ItemListPage />} />
+        <Route path={`${MODULE_BASE_PATH}/items`} element={<ItemListPage />} />
+        <Route path="/admin/settings" element={<AdminSettingsPage />} />
+        <Route path={`${MODULE_BASE_PATH}/admin/settings`} element={<AdminSettingsPage />} />
+        <Route path="*" element={<Navigate to={defaultTarget} replace />} />
+      </Routes>
+    </div>
   );
 };
 
@@ -156,7 +158,7 @@ const StandaloneShell: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
           </div>
         </header>
 
-        <main className="flex-1">
+        <main className="flex-1 flex-col code-tpl-standalone-main">
           <Routes>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<DashboardPage />} />

@@ -151,15 +151,22 @@ body {
 }
 
 /* ── 嵌入态与独立态共用内容工作区 ── */
-.code-tpl-workspace {
-  padding: 2rem 2.5rem;
-  max-width: 1440px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0 auto;
+.code-tpl-embedded-root {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+}
+
+.code-tpl-standalone-main {
+  min-height: 0;
+}
+
+.code-tpl-workspace {
+  padding: 24px 32px;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-height: 0;
 }
 
 .code-tpl-loading-screen {
@@ -303,15 +310,7 @@ body {
   min-width: 140px;
 }
 
-/* ── 表格容器与行操作 ── */
-.code-tpl-table-card {
-  overflow: hidden;
-}
-
-.code-tpl-table-scroll {
-  overflow-x: auto;
-}
-
+/* ── 表格行操作 ── */
 .code-tpl-item-name {
   font-weight: 600;
   color: var(--color-text-primary);
@@ -341,54 +340,7 @@ body {
   background: var(--color-danger-subtle);
 }
 
-.code-tpl-pagination-bar {
-  padding: 0.85rem 1.25rem;
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-/* ── 抽屉与配置表单 ── */
-.code-tpl-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.code-tpl-form-row {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.code-tpl-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.code-tpl-label {
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.code-tpl-required {
-  color: var(--color-danger);
-  margin-left: 0.2rem;
-}
-
-.code-tpl-hint {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  line-height: 1.45;
-}
-
-.code-tpl-drawer-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-}
-
+/* ── 配置列表 ── */
 .code-tpl-setting-list {
   display: flex;
   flex-direction: column;
@@ -424,8 +376,7 @@ body {
     padding: 1.25rem;
   }
 
-  .code-tpl-kv-list,
-  .code-tpl-form-row {
+  .code-tpl-kv-list {
     grid-template-columns: 1fr;
   }
 

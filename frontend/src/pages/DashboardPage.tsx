@@ -48,8 +48,8 @@ export const DashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="code-tpl-workspace">
-      <div className="code-tpl-page-header">
+    <div className="code-page code-tpl-workspace">
+      <div className="code-page-header code-tpl-page-header">
         <div>
           <h1 className="code-tpl-page-title">{MODULE_TITLE} · 概览看板</h1>
           <p className="code-tpl-page-subtitle">{MODULE_SUBTITLE}</p>

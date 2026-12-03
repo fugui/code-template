@@ -67,8 +67,8 @@ export const AdminSettingsPage: React.FC = () => {
 
   if (!loadingUser && !isAdmin) {
     return (
-      <div className="code-tpl-workspace">
-        <div className="code-card code-tpl-panel">
+      <div className="code-page code-tpl-workspace">
+        <div className="code-card code-page-main-card code-tpl-panel">
           <EmptyState
             type="permission"
             title="需要模块管理员权限"
@@ -80,8 +80,8 @@ export const AdminSettingsPage: React.FC = () => {
   }
 
   return (
-    <div className="code-tpl-workspace">
-      <div className="code-tpl-page-header">
+    <div className="code-page code-tpl-workspace">
+      <div className="code-page-header code-tpl-page-header">
         <div>
           <h1 className="code-tpl-page-title">模块参数配置</h1>
           <p className="code-tpl-page-subtitle">
@@ -90,7 +90,7 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
       </div>
 
-      <form className="code-card code-tpl-panel" onSubmit={(e) => void handleSaveAll(e)}>
+      <form className="code-card code-page-main-card code-tpl-panel" onSubmit={(e) => void handleSaveAll(e)}>
         <div className="flex-between">
           <h2 className="code-tpl-panel-title">
             <ShieldAlert size={18} />

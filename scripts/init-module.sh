@@ -414,7 +414,7 @@ code-{key}/
 make test                                                                                      # 后端 fmt + vet + 单元测试
 TEST_DB_DSN="host=127.0.0.1 port=5432 user=postgres password=PWD dbname=postgres sslmode=disable" make test  # 物理隔离库全量单测
 make lint                                                                                      # 前端 tsc + eslint + OverlayGuard 检查
-make build && ./code-{key}-server -version && make clean                                       # 单二进制打包、版本指纹校验并清理产物
+make build && ./code-{key}-server -version && make clean-bin                                   # 单二进制打包、版本指纹校验并仅清理二进制产物（保留 frontend/dist 供增量复用）
 ```
 """)
 
@@ -648,7 +648,7 @@ write_doc("docs/00-prompt/04-tdd-implementation-prompt.md", f"""
 3. **Step 3 - 质量门禁验证与重构 (Refactor & Verify)**：
    - 运行 `make test`（确保 `go fmt`、`go vet` 与单元测试 100% 通过）；
    - 运行 `make lint`（确保 `tsc --noEmit` 与 `eslint` 零警告通过）；
-   - 运行 `make build && make clean` 验证单二进制打包无误。
+   - 运行 `make build && make clean-bin` 验证单二进制打包无误（保留 `frontend/dist` 供增量复用）。
 
 ---
 
